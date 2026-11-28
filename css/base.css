@@ -3,51 +3,15 @@
 
 /* ── Variables ────────────────────────────────────────────────────────────── */
 :root {
-  --color-primary:       #c78271;
-  --color-primary-dark:  #a5604f;
-  --color-primary-light: #e0a898;
-  --color-primary-pale:  #f5e6e2;
-
-  --color-bg:            #ffffff;
-  --color-bg-soft:       #fdf8f7;
-  --color-bg-section:    #faf3f1;
-
-  --color-text:          #2d1f1b;
-  --color-text-muted:    #8a6055;
-  --color-text-light:    #c4a098;
-
-  --color-border:        rgba(199,130,113,0.25);
-  --color-border-strong: rgba(199,130,113,0.55);
-
-  --color-white:         #ffffff;
-  --color-black:         #2d1f1b;
-
+  /* Los colores viven en css/variables.css */
   --font-heading:  'Cormorant Garamond', Georgia, serif;
   --font-body:     'Inter', system-ui, sans-serif;
-
   --radius-sm:     4px;
   --radius:        8px;
   --radius-lg:     16px;
-
-  --shadow-sm:     0 1px 3px rgba(0,0,0,.08);
-  --shadow:        0 4px 16px rgba(0,0,0,.10);
-  --shadow-lg:     0 8px 32px rgba(0,0,0,.14);
-
   --transition:    .2s ease;
-
   --navbar-h:      64px;
   --max-width:     1200px;
-
-  /* aliases legacy */
-  --primary: var(--color-primary);
-  --primary-dark: var(--color-primary-dark);
-  --secondary: var(--color-text);
-  --text: var(--color-text);
-  --text-light: var(--color-text-light);
-  --bg: var(--color-bg);
-  --bg-soft: var(--color-bg-soft);
-  --border: var(--color-border);
-  --white: var(--color-white);
 }
 
 /* ── Reset ────────────────────────────────────────────────────────────────── */

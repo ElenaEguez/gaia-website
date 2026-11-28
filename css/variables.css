@@ -1,31 +1,82 @@
+/* ── Tokens de marca GAIA 2026 ─────────────────────────────────────────────
+   Única fuente de colores del sitio. En el resto de archivos se usa var().
+   Excepción documentada: el mapa de colores de producto en js/app.js
+   (muestras de "rojo", "negro", etc.), que son datos y no tema. */
 :root {
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-header: 'Montserrat', 'Inter', system-ui, sans-serif; /* solo encabezado */
 
-  /* Paleta inspirada en logo original Gaia */
-  --color-primary: #de8875;
-  --color-primary-dark: #bb6958;
-  --color-primary-soft: #f7e7e2;
-  --color-primary-pale: #fdf5f2;
-  --color-header-bg: #c98b8b;
-  --color-header-text: #2a2220;
-  --color-announcement-bg: #d4a4a4;
-  --color-black: #1f1f1f;
-  --color-white: #ffffff;
-  --color-bg-soft: #fdf8f7;
-  --color-text: #2e201c;
-  --color-text-muted: #7f6a63;
-  --color-text-light: #ab8d84;
-  --color-border: rgba(222, 136, 117, 0.28);
-  --color-border-strong: rgba(222, 136, 117, 0.45);
+  /* Paleta */
+  --gaia-header: #E7DBCB;        /* encabezado */
+  --gaia-surface: #E7DBCB;       /* secciones, tarjetas y pie */
+  --gaia-page: #F9F7F2;          /* fondo general */
+  --gaia-accent: #E8D6B2;        /* etiquetas, badges, destacados */
+  --gaia-line: #CCB8A1;          /* bordes, separadores, adornos */
+  --gaia-primary: #7A6450;       /* botones, enlaces y precios sobre fondo claro */
+  --gaia-primary-hover: #6B5644; /* hover; y texto de enlaces/precios sobre beige */
+  --gaia-ink: #3B3229;           /* texto principal y títulos */
+  --gaia-white: #FFFFFF;
 
-  /* Aliases legacy para evitar estilos rotos */
+  /* Estados (todos >= 4,5:1 sobre beige y sobre el fondo general) */
+  --gaia-error: #8B1E1E;
+  --gaia-success: #1F5E2A;
+  --gaia-warning: #7A4300;
+  --gaia-info: #1F4E79;
+  --gaia-shipping: #5B2A7E;
+
+  /* Marcas de terceros, oscurecidas para que el texto blanco se lea */
+  --gaia-whatsapp: #0B6B45;
+  --gaia-whatsapp-hover: #08533A;
+  --gaia-instagram-gradient: linear-gradient(45deg, #6A2C91 0%, #9B2463 100%);
+
+  /* Transparencias derivadas de la paleta */
+  --gaia-shadow-xs: rgba(59, 50, 41, 0.08);
+  --gaia-shadow-sm: rgba(59, 50, 41, 0.12);
+  --gaia-shadow-md: rgba(59, 50, 41, 0.18);
+  --gaia-scrim: rgba(59, 50, 41, 0.45);
+  --gaia-scrim-strong: rgba(59, 50, 41, 0.8);   /* texto blanco sobre fotos */
+  --gaia-clear: rgba(59, 50, 41, 0);
+  --gaia-veil: rgba(249, 247, 242, 0.92);
+  --gaia-ring: rgba(122, 100, 80, 0.3);
+  --gaia-spinner-track: rgba(255, 255, 255, 0.35);
+  --gaia-swatch-edge: rgba(59, 50, 41, 0.28);
+  --gaia-swatch-shine: rgba(255, 255, 255, 0.55);
+  --gaia-whatsapp-glow: rgba(11, 107, 69, 0.4);
+  --gaia-whatsapp-glow-strong: rgba(11, 107, 69, 0.75);
+
+  /* Uso semántico (nombres que ya usa el sitio) */
+  --color-primary: var(--gaia-primary);
+  --color-primary-dark: var(--gaia-primary-hover);
+  --color-primary-light: var(--gaia-line);
+  --color-primary-soft: var(--gaia-accent);
+  --color-primary-pale: var(--gaia-surface);
+  /* Texto de enlaces y precios: las superficies beige lo cambian al tono hover */
+  --color-accent-text: var(--gaia-primary);
+  --color-bg: var(--gaia-page);
+  --color-bg-soft: var(--gaia-surface);
+  --color-bg-section: var(--gaia-surface);
+  --color-field-bg: var(--gaia-white);
+  --color-text: var(--gaia-ink);
+  --color-text-muted: var(--gaia-primary-hover);
+  --color-text-light: var(--gaia-primary-hover);
+  --color-black: var(--gaia-ink);
+  --color-white: var(--gaia-white);
+  --color-border: var(--gaia-line);
+  --color-border-strong: var(--gaia-primary);
+
+  --shadow-sm: 0 1px 3px var(--gaia-shadow-xs);
+  --shadow: 0 4px 16px var(--gaia-shadow-sm);
+  --shadow-lg: 0 8px 32px var(--gaia-shadow-md);
+
+  /* Alias legacy */
   --primary: var(--color-primary);
   --primary-dark: var(--color-primary-dark);
+  --accent: var(--gaia-primary);
   --secondary: var(--color-text);
   --text: var(--color-text);
   --text-light: var(--color-text-light);
-  --bg: var(--color-white);
+  --bg: var(--color-bg);
   --bg-soft: var(--color-bg-soft);
   --border: var(--color-border);
   --white: var(--color-white);
