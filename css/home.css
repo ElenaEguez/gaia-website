@@ -8,7 +8,7 @@
   cursor: pointer;
 }
 .hero-slim--link:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--gaia-ink);
   outline-offset: -2px;
 }
 .hero-slim__img {
@@ -52,11 +52,11 @@
   font-size: .8rem;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--color-primary-dark);
+  color: var(--color-accent-text);
   font-weight: 600;
 }
 .section-link:hover {
-  color: var(--color-primary);
+  color: var(--gaia-ink);
 }
 
 .products-grid {
@@ -76,7 +76,7 @@
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--color-border);
-  background: linear-gradient(170deg, #f4e3dd 0%, #dfb0a4 100%);
+  background: var(--gaia-surface);
 }
 .cat-visual-card__img {
   position: absolute;
@@ -89,7 +89,7 @@
 .cat-visual-card__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.48) 100%);
+  background: linear-gradient(180deg, var(--gaia-clear) 45%, var(--gaia-scrim-strong) 82%, var(--gaia-scrim-strong) 100%);
   z-index: 1;
 }
 .cat-visual-card__label {
@@ -97,7 +97,7 @@
   left: 1rem;
   bottom: 1rem;
   z-index: 2;
-  color: #fff;
+  color: var(--gaia-white);
   font-family: var(--font-serif);
   font-size: 1.4rem;
   font-weight: 500;
@@ -105,7 +105,7 @@
 
 .section-lifestyle {
   margin: 1rem 0 2rem;
-  background: linear-gradient(130deg, #f6e7e2 0%, #e8bbb0 50%, #de8875 100%);
+  background: var(--gaia-surface);
 }
 .lifestyle-inner {
   max-width: var(--max-width);
@@ -115,7 +115,7 @@
 .lifestyle-inner .eyebrow {
   text-transform: uppercase;
   letter-spacing: .13em;
-  color: rgba(46, 32, 28, .76);
+  color: var(--gaia-ink);
   font-size: .7rem;
 }
 .lifestyle-inner h2 {
@@ -127,14 +127,14 @@
 .lifestyle-desc {
   max-width: 550px;
   margin-top: .85rem;
-  color: rgba(46, 32, 28, .84);
+  color: var(--gaia-ink);
 }
 
 .product-skeleton {
   height: 370px;
   border-radius: 12px;
   border: 1px solid var(--color-border);
-  background: linear-gradient(90deg, #f6efec 0%, #fefefe 50%, #f6efec 100%);
+  background: linear-gradient(90deg, var(--gaia-surface) 0%, var(--gaia-page) 50%, var(--gaia-surface) 100%);
   background-size: 200% 100%;
   animation: sh 1.4s infinite;
 }
@@ -151,7 +151,7 @@
   .section-products,
   .section-categories { padding: 2.1rem 1rem; }
   .categories-grid { grid-template-columns: 1fr; }
-  .cat-visual-card { min-height: 230px; }
+  .cat-visual-card { min-height: 230px; background: var(--gaia-surface); }
 }
 
 #catalogo { scroll-margin-top: 96px; }

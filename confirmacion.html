@@ -6,11 +6,11 @@
   <title>Confirmación de Pedido — Gaia Bolivia Beauty</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/base.css?v=20260717">
-  <link rel="stylesheet" href="css/components.css?v=20260717">
-  <link rel="stylesheet" href="css/layout.css?v=20260717">
-  <link rel="stylesheet" href="css/variables.css?v=20260717">
-  <link rel="stylesheet" href="css/header.css?v=20260717">
+  <link rel="stylesheet" href="css/base.css?v=20261128">
+  <link rel="stylesheet" href="css/components.css?v=20261128">
+  <link rel="stylesheet" href="css/layout.css?v=20261128">
+  <link rel="stylesheet" href="css/variables.css?v=20261128">
+  <link rel="stylesheet" href="css/header.css?v=20261128">
   <style>
     .confirmation-wrap {
       max-width: 640px; margin: 0 auto; padding: 2rem 0 4rem;
@@ -21,7 +21,8 @@
 
     /* ── Main card ── */
     .conf-card {
-      background: var(--white);
+      background: var(--gaia-surface);
+      --color-accent-text: var(--gaia-primary-hover);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -40,13 +41,13 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 2rem; color: var(--color-white);
       margin: 0 auto 1.1rem;
-      box-shadow: 0 4px 16px rgba(76,175,80,.4);
+      box-shadow: 0 4px 16px var(--gaia-ring);
     }
     .conf-card__header h2 { color: var(--color-white); font-size: 1.6rem; margin-bottom: .35rem; }
     .conf-card__header .order-id {
       display: inline-block;
-      background: rgba(255,255,255,.15);
-      color: #a8d5a8;
+      background: var(--gaia-scrim);
+      color: var(--gaia-white);
       font-size: .82rem; font-weight: 600;
       letter-spacing: .08em; text-transform: uppercase;
       padding: .3rem .9rem; border-radius: 999px;
@@ -70,7 +71,7 @@
       display: flex; justify-content: space-between; align-items: center;
       padding: .45rem 0;
       font-size: .9rem; color: var(--text-light);
-      border-bottom: 1px solid rgba(224,213,197,.35);
+      border-bottom: 1px solid var(--color-border);
     }
     .conf-row:last-child { border-bottom: none; }
     .conf-row strong { color: var(--secondary); }
@@ -81,13 +82,13 @@
       padding-top: .75rem; margin-top: .35rem;
       border-bottom: none;
     }
-    .conf-row.total strong { color: var(--primary-dark); font-size: 1.15rem; }
+    .conf-row.total strong { color: var(--color-accent-text); font-size: 1.15rem; }
 
     /* Items list */
     .conf-item {
       display: flex; align-items: center; gap: .75rem;
       padding: .55rem 0;
-      border-bottom: 1px solid rgba(224,213,197,.3);
+      border-bottom: 1px solid var(--color-border);
     }
     .conf-item:last-child { border-bottom: none; }
     .conf-item__img {
@@ -96,7 +97,7 @@
     }
     .conf-item__name  { font-size: .88rem; font-weight: 600; color: var(--secondary); }
     .conf-item__meta  { font-size: .76rem; color: var(--text-light); margin-top: .1rem; }
-    .conf-item__price { margin-left: auto; font-size: .9rem; font-weight: 600; color: var(--primary-dark); white-space: nowrap; }
+    .conf-item__price { margin-left: auto; font-size: .9rem; font-weight: 600; color: var(--color-accent-text); white-space: nowrap; }
 
     /* QR section */
     .conf-qr {
@@ -109,12 +110,12 @@
     }
     .conf-amount {
       display: inline-block;
-      background: rgba(200,169,110,.12);
+      background: var(--gaia-page);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: .75rem 1.5rem;
       font-family: var(--font-heading);
-      font-size: 1.6rem; font-weight: 700; color: var(--primary-dark);
+      font-size: 1.6rem; font-weight: 700; color: var(--color-accent-text);
       margin: .75rem auto .5rem;
     }
     .conf-qr p { font-size: .85rem; color: var(--text-light); max-width: 320px; margin: 0 auto; }
@@ -127,7 +128,7 @@
       cursor: pointer; color: var(--text-light); text-align: center;
       transition: border-color var(--transition), color var(--transition);
     }
-    .upload-label:hover { border-color: var(--primary); color: var(--primary); }
+    .upload-label:hover { border-color: var(--primary); color: var(--color-accent-text); }
     .upload-icon { font-size: 1.75rem; }
 
     /* Actions */
@@ -142,9 +143,9 @@
     /* WhatsApp FAB */
     .whatsapp-fab {
       position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 1000;
-      width: 56px; height: 56px; background: #25d366; border-radius: 50%;
+      width: 56px; height: 56px; background: var(--gaia-whatsapp); border-radius: 50%;
       display: none; align-items: center; justify-content: center;
-      font-size: 1.6rem; box-shadow: 0 4px 18px rgba(37,211,102,.4);
+      font-size: 1.6rem; box-shadow: 0 4px 18px var(--gaia-whatsapp-glow);
       text-decoration: none; transition: transform var(--transition);
     }
     .whatsapp-fab:hover { transform: scale(1.1); }
@@ -244,7 +245,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="assets/gaia-logo-header.png" alt="Gaia Bolivia" style="height:44px;width:auto;border-radius:8px" onerror="this.style.display='none'">
+        <img src="assets/brand/gaia-logo-oscuro.png" alt="GAIA" width="533" height="208">
         <p class="footer-tagline">Gracias por confiar en Gaia Bolivia. Te acompañamos con una experiencia de compra clara, segura y profesional.</p>
       </div>
       <div class="footer-links">
@@ -274,8 +275,8 @@
 
   <a class="whatsapp-fab" href="#" data-whatsapp aria-label="WhatsApp">💬</a>
 
-  <script src="js/api.js?v=20260717"></script>
-  <script src="js/cart.js?v=20260717"></script>
-  <script src="js/app.js?v=20260717"></script>
+  <script src="js/api.js?v=20261128"></script>
+  <script src="js/cart.js?v=20261128"></script>
+  <script src="js/app.js?v=20261128"></script>
 </body>
 </html>

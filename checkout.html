@@ -6,18 +6,18 @@
   <title>Checkout — Gaia Bolivia Beauty</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/base.css?v=20260717">
-  <link rel="stylesheet" href="css/components.css?v=20260717">
-  <link rel="stylesheet" href="css/layout.css?v=20260717">
-  <link rel="stylesheet" href="css/variables.css?v=20260717">
-  <link rel="stylesheet" href="css/header.css?v=20260717">
+  <link rel="stylesheet" href="css/base.css?v=20261128">
+  <link rel="stylesheet" href="css/components.css?v=20261128">
+  <link rel="stylesheet" href="css/layout.css?v=20261128">
+  <link rel="stylesheet" href="css/variables.css?v=20261128">
+  <link rel="stylesheet" href="css/header.css?v=20261128">
   <style>
     .checkout-wrap { padding: 2rem 0 4rem; }
     .checkout-wrap h1 { font-size: 1.75rem; margin-bottom: 1.75rem; }
 
     /* Form sections */
     .form-section {
-      background: var(--white);
+      background: var(--gaia-surface); --color-accent-text: var(--gaia-primary-hover);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 1.75rem;
@@ -45,7 +45,7 @@
     }
     .delivery-card input[type=radio] { position: absolute; opacity: 0; width: 0; height: 0; }
     .delivery-card.selected,
-    .delivery-card:has(input:checked) { border-color: var(--primary); background: rgba(200,169,110,.07); }
+    .delivery-card:has(input:checked) { border-color: var(--primary); background: var(--gaia-accent); }
     .delivery-card__icon  { font-size: 1.4rem; }
     .delivery-card__label { font-size: .9rem; font-weight: 600; color: var(--secondary); }
     .delivery-card__sub   { font-size: .78rem; color: var(--text-light); }
@@ -71,7 +71,7 @@
     }
     .payment-card input[type=radio] { position: absolute; opacity: 0; width: 0; height: 0; }
     .payment-card.selected,
-    .payment-card:has(input:checked) { border-color: var(--primary); background: rgba(200,169,110,.07); }
+    .payment-card:has(input:checked) { border-color: var(--primary); background: var(--gaia-accent); }
     .payment-card__icon  { font-size: 1.5rem; margin-bottom: .4rem; }
     .payment-card__label { font-size: .85rem; font-weight: 500; color: var(--secondary); }
     .payment-card__sub   { font-size: .72rem; color: var(--text-light); margin-top: .15rem; }
@@ -87,7 +87,7 @@
       display: none;
       margin-top: 1.25rem;
       padding: 1.5rem;
-      background: rgba(200,169,110,.07);
+      background: var(--gaia-accent);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       text-align: center;
@@ -107,9 +107,9 @@
     /* WhatsApp FAB */
     .whatsapp-fab {
       position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 1000;
-      width: 56px; height: 56px; background: #25d366; border-radius: 50%;
+      width: 56px; height: 56px; background: var(--gaia-whatsapp); border-radius: 50%;
       display: none; align-items: center; justify-content: center;
-      font-size: 1.6rem; box-shadow: 0 4px 18px rgba(37,211,102,.4);
+      font-size: 1.6rem; box-shadow: 0 4px 18px var(--gaia-whatsapp-glow);
       text-decoration: none; transition: transform var(--transition);
     }
     .whatsapp-fab:hover { transform: scale(1.1); }
@@ -315,7 +315,7 @@
 
                 <!-- QR preview (se muestra cuando selecciona Tigo o Banco) -->
                 <div id="payment-qr-preview">
-                  <img src="https://placehold.co/200x200/e8d5b0/9e7d4a?text=QR+Pago"
+                  <img src="https://placehold.co/200x200/E7DBCB/3B3229?text=QR+Pago"
                     alt="QR de pago" id="qr-preview-img">
                   <p id="qr-preview-instructions">
                     <strong id="qr-method-name">Banco Económico</strong><br>
@@ -357,7 +357,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="assets/gaia-logo-header.png" alt="Gaia Bolivia" style="height:44px;width:auto;border-radius:8px" onerror="this.style.display='none'">
+        <img src="assets/brand/gaia-logo-oscuro.png" alt="GAIA" width="533" height="208">
         <p class="footer-tagline">Moda femenina pensada para realzar tu estilo en cada ocasión. Compra segura, atención cercana y entregas coordinadas.</p>
       </div>
 
@@ -390,8 +390,8 @@
 
   <a class="whatsapp-fab" href="#" data-whatsapp aria-label="WhatsApp">💬</a>
 
-  <script src="js/api.js?v=20260717"></script>
-  <script src="js/cart.js?v=20260717"></script>
-  <script src="js/app.js?v=20260717"></script>
+  <script src="js/api.js?v=20261128"></script>
+  <script src="js/cart.js?v=20261128"></script>
+  <script src="js/app.js?v=20261128"></script>
 </body>
 </html>

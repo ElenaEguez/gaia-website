@@ -216,7 +216,7 @@ window.getParam = getParam;
 
 function handleImgError(img) {
   img.onerror = null;
-  img.src = 'https://placehold.co/600x800/faf7f5/c78271?text=GAIA';
+  img.src = 'https://placehold.co/600x800/E7DBCB/3B3229?text=GAIA';
 }
 window.handleImgError = handleImgError;
 
@@ -468,7 +468,7 @@ function renderProductCard(product) {
     '<div class="product-card__img-wrap">' +
       (mainImg
         ? '<img class="product-card__img" src="' + mainImg + '" alt="' + product.name + '" loading="lazy" onerror="handleImgError(this)">'
-        : '<img class="product-card__img" src="https://placehold.co/600x800/faf7f5/c78271?text=GAIA" alt="' + product.name + '">') +
+        : '<img class="product-card__img" src="https://placehold.co/600x800/E7DBCB/3B3229?text=GAIA" alt="' + product.name + '">') +
       hoverImgHtml +
       badgeHtml +
       '<div class="product-card__overlay">' +
@@ -940,7 +940,7 @@ function renderProductDetail(p, container) {
   var hasSizes  = variants.some(function (v) { return v.size; });
   var hasColors = variants.some(function (v) { return v.color; });
   var hasVars   = variants.length > 0;
-  var mainImg   = (imgs[0] && imgs[0].image) || 'https://placehold.co/600x900/faf7f5/c78271?text=GAIA';
+  var mainImg   = (imgs[0] && imgs[0].image) || 'https://placehold.co/600x900/E7DBCB/3B3229?text=GAIA';
   var price     = parseFloat(p.price || 0).toLocaleString('es-BO', {
     minimumFractionDigits: 2, maximumFractionDigits: 2
   });
@@ -1474,7 +1474,7 @@ async function initCheckout() {
       if (qrName)    qrName.textContent = radio.value === 'banco_union' ? 'Banco' : 'Pago QR';
       var qrMethod = storeData && storeData.payment_methods && storeData.payment_methods.find(function (m) { return m.type === 'qr'; });
       if (qrPreviewImg) {
-        qrPreviewImg.src = (qrMethod && qrMethod.qr_image) || 'https://placehold.co/200x200/e8d5b0/9e7d4a?text=QR+Pago';
+        qrPreviewImg.src = (qrMethod && qrMethod.qr_image) || 'https://placehold.co/200x200/E7DBCB/3B3229?text=QR+Pago';
         if (qrDownloadBtn) qrDownloadBtn.href = qrPreviewImg.src;
       }
       if (qrInstructions) qrInstructions.textContent = (qrMethod && qrMethod.instructions) || 'El QR de pago definitivo se generará al confirmar tu pedido.';
@@ -1501,7 +1501,7 @@ async function initCheckout() {
     var submitBtn = document.querySelector('#btn-submit');
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:.5rem"><span class="spinner" style="width:18px;height:18px;margin:0;border-width:2px;border-color:rgba(255,255,255,.3);border-top-color:#fff"></span> Procesando...</span>';
+      submitBtn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:.5rem"><span class="spinner" style="width:18px;height:18px;margin:0;border-width:2px;border-color:var(--gaia-spinner-track);border-top-color:var(--gaia-white)"></span> Procesando...</span>';
     }
     var data = {
       customer_name:    form.customer_name.value.trim(),
@@ -1565,7 +1565,7 @@ function renderCartPage() {
     items.map(function (item) {
       var atMax = item.max_stock != null && item.quantity >= item.max_stock;
       return '<div class="cart-row" data-id="' + item.id + '">' +
-        '<div class="cart-row__img"><img src="' + (item.image || 'https://placehold.co/80x80/faf7f5/c78271?text=G') + '"' +
+        '<div class="cart-row__img"><img src="' + (item.image || 'https://placehold.co/80x80/E7DBCB/3B3229?text=G') + '"' +
           ' alt="' + item.name + '" onerror="handleImgError(this)"></div>' +
         '<div class="cart-row__info"><p class="cart-row__name">' + item.name + '</p>' +
           (item.variant_label ? '<p class="cart-row__variant">' + item.variant_label + '</p>' : '') +
@@ -1589,7 +1589,7 @@ function renderCartPage() {
     summary.innerHTML = '<div class="order-summary">' +
       '<h3 class="order-summary__title">Resumen del pedido</h3>' +
       '<div class="order-summary__row"><span>Subtotal (' + count + ' producto' + (count !== 1 ? 's' : '') + ')</span><span>' + formatPrice(total) + '</span></div>' +
-      '<div class="order-summary__row"><span>Envío</span><span style="color:var(--color-primary);font-weight:500">A confirmar</span></div>' +
+      '<div class="order-summary__row"><span>Envío</span><span style="color:var(--color-accent-text);font-weight:500">A confirmar</span></div>' +
       '<div class="order-summary__total"><span>Total</span><span>' + formatPrice(total) + '</span></div>' +
       '<a href="checkout.html" class="btn btn-primary btn-full mt-3">Proceder al pago →</a>' +
       '<a href="tienda.html" class="btn btn-ghost btn-full mt-1">Seguir comprando</a>' +
@@ -1611,7 +1611,7 @@ function renderCheckoutSummary(items) {
         '<span>' + formatPrice(i.price * i.quantity) + '</span></div>';
     }).join('') +
     '<div class="order-summary__row"><span>Subtotal</span><span>' + formatPrice(subtotal) + '</span></div>' +
-    '<div class="order-summary__row"><span>Descuento</span><span style="color:#2e7d32">- ' + formatPrice(discountAmount) + '</span></div>' +
+    '<div class="order-summary__row"><span>Descuento</span><span style="color:var(--gaia-success)">- ' + formatPrice(discountAmount) + '</span></div>' +
     '<div class="order-summary__total"><span>Nuevo total</span><span>' + formatPrice(total) + '</span></div>' +
     '<div class="form-group mt-2">' +
       '<label class="form-label" for="coupon-code">Código de descuento</label>' +
@@ -1706,15 +1706,15 @@ function validateCheckoutForm(form) {
 
 function _statusBadgeHtml(status) {
   var map = {
-    pending:   { label: 'Pendiente',  color: '#e65c00', bg: 'rgba(230,92,0,.1)' },
-    confirmed: { label: 'Confirmado', color: '#1976d2', bg: 'rgba(25,118,210,.1)' },
-    delivered: { label: 'En camino',  color: '#7b1fa2', bg: 'rgba(123,31,162,.1)' },
-    received:  { label: 'Recibido ✓', color: '#2e7d32', bg: 'rgba(46,125,50,.1)' },
-    cancelled: { label: 'Cancelado',  color: '#c62828', bg: 'rgba(198,40,40,.1)' },
+    pending:   { label: 'Pendiente',  color: 'var(--gaia-warning)' },
+    confirmed: { label: 'Confirmado', color: 'var(--gaia-info)' },
+    delivered: { label: 'En camino',  color: 'var(--gaia-shipping)' },
+    received:  { label: 'Recibido ✓', color: 'var(--gaia-success)' },
+    cancelled: { label: 'Cancelado',  color: 'var(--gaia-error)' },
   };
-  var s = map[status] || { label: status || 'Pendiente', color: '#666', bg: '#f5f5f5' };
+  var s = map[status] || { label: status || 'Pendiente', color: 'var(--gaia-ink)' };
   return '<span style="display:inline-block;padding:.25rem .85rem;border-radius:999px;font-size:.78rem;font-weight:700;' +
-    'color:' + s.color + ';background:' + s.bg + ';letter-spacing:.05em;text-transform:uppercase;margin-top:.4rem">' + s.label + '</span>';
+    'color:' + s.color + ';background:var(--gaia-page);letter-spacing:.05em;text-transform:uppercase;margin-top:.4rem">' + s.label + '</span>';
 }
 
 function renderOrderConfirmation(order, container) {
@@ -1749,7 +1749,7 @@ function renderOrderConfirmation(order, container) {
     (orderItems.length ? '<div class="conf-section"><p class="conf-section__title">Productos del pedido</p>' +
       orderItems.map(function (item) {
         return '<div class="conf-item">' +
-          '<img class="conf-item__img" src="' + (item.product_image || item.image || 'https://placehold.co/48x48/faf7f5/c78271?text=G') + '"' +
+          '<img class="conf-item__img" src="' + (item.product_image || item.image || 'https://placehold.co/48x48/E7DBCB/3B3229?text=G') + '"' +
             ' alt="' + (item.product_name || item.name) + '" onerror="handleImgError(this)">' +
           '<div style="flex:1;min-width:0">' +
             '<p class="conf-item__name">' + (item.product_name || item.name) + '</p>' +
@@ -1768,7 +1768,7 @@ function renderOrderConfirmation(order, container) {
       '<p>Pagarás <strong>' + formatPrice(order.total_amount) + '</strong> al recoger tu pedido.</p></div>' : '')) +
     (order.payment_method !== 'efectivo' && status !== 'cancelled' ? '<div class="conf-section" id="receipt-upload-section">' +
       '<p class="conf-section__title">📎 Comprobante de pago</p>' +
-      (order.payment_receipt ? '<div style="text-align:center"><p style="color:#2e7d32;font-weight:600;margin-bottom:.75rem">✓ Comprobante enviado</p></div>'
+      (order.payment_receipt ? '<div style="text-align:center"><p style="color:var(--gaia-success);font-weight:600;margin-bottom:.75rem">✓ Comprobante enviado</p></div>'
         : '<div id="upload-area">' +
           '<input type="file" id="receipt-file" accept="image/*" class="sr-only">' +
           '<label for="receipt-file" class="upload-label"><span class="upload-icon">📎</span><span id="upload-text">Seleccionar imagen del comprobante</span></label>' +
@@ -1781,7 +1781,7 @@ function renderOrderConfirmation(order, container) {
     (canCancel || canReceive ? '<div class="conf-section"><p class="conf-section__title">Acciones del pedido</p>' +
       '<div style="display:flex;gap:.75rem;flex-wrap:wrap">' +
         (canReceive ? '<button class="btn btn-primary" id="btn-confirm-received" onclick="handleConfirmReceived(' + order.id + ')">✅ Confirmar que lo recibí</button>' : '') +
-        (canCancel ? '<button class="btn btn-outline" id="btn-cancel-order" style="border-color:#c62828;color:#c62828" onclick="handleCancelOrder(' + order.id + ')">✕ Cancelar pedido</button>' : '') +
+        (canCancel ? '<button class="btn btn-outline" id="btn-cancel-order" style="border-color:var(--gaia-error);color:var(--gaia-error)" onclick="handleCancelOrder(' + order.id + ')">✕ Cancelar pedido</button>' : '') +
       '</div>' +
     '</div>' : '') +
     '<div class="conf-section"><div class="conf-actions">' +
@@ -1843,14 +1843,14 @@ function initReceiptUpload(orderId) {
     var file = fileInput.files[0];
     if (!file) return;
     uploadBtn.disabled = true;
-    uploadBtn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:.5rem"><span class="spinner" style="width:16px;height:16px;margin:0;border-width:2px;border-color:rgba(255,255,255,.3);border-top-color:#fff"></span> Enviando...</span>';
+    uploadBtn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:.5rem"><span class="spinner" style="width:16px;height:16px;margin:0;border-width:2px;border-color:var(--gaia-spinner-track);border-top-color:var(--gaia-white)"></span> Enviando...</span>';
     try {
       var updated = await GaiaAPI.uploadReceipt(orderId, file);
       showToast('Comprobante enviado correctamente.', 'success');
       var uploadArea = document.querySelector('#upload-area');
       if (uploadArea) {
         var receiptUrl = (updated && updated.payment_receipt) || (previewImg && previewImg.src) || '';
-        uploadArea.innerHTML = '<p style="color:#2e7d32;font-weight:600;margin-bottom:.75rem">✓ Comprobante enviado — te contactaremos pronto.</p>' +
+        uploadArea.innerHTML = '<p style="color:var(--gaia-success);font-weight:600;margin-bottom:.75rem">✓ Comprobante enviado — te contactaremos pronto.</p>' +
           (receiptUrl ? '<a href="' + receiptUrl + '" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--color-border);overflow:hidden;max-width:280px"><img src="' + receiptUrl + '" style="width:100%;max-height:260px;object-fit:contain;display:block"></a>' : '');
       }
     } catch (err) {

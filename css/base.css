@@ -57,7 +57,7 @@ p { color: var(--text-light); line-height: 1.7; }
 }
 
 .text-center  { text-align: center; }
-.text-primary { color: var(--primary); }
+.text-primary { color: var(--color-accent-text); }
 .mt-1 { margin-top: .5rem; }
 .mt-2 { margin-top: 1rem;  }
 .mt-3 { margin-top: 1.5rem;}
@@ -86,8 +86,8 @@ p { color: var(--text-light); line-height: 1.7; }
   max-width: 320px;
 }
 .toast.show { transform: translateY(0); opacity: 1; }
-.toast.success { border-left: 4px solid #4caf50; }
-.toast.error   { border-left: 4px solid #f44336; }
+.toast.success { border-left: 4px solid var(--gaia-success); }
+.toast.error   { border-left: 4px solid var(--gaia-error); }
 
 /* ── Divider decorativo ───────────────────────────────────────────────────── */
 .divider {

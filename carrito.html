@@ -6,11 +6,11 @@
   <title>Carrito — Gaia Bolivia Beauty</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/base.css?v=20260717">
-  <link rel="stylesheet" href="css/components.css?v=20260717">
-  <link rel="stylesheet" href="css/layout.css?v=20260717">
-  <link rel="stylesheet" href="css/variables.css?v=20260717">
-  <link rel="stylesheet" href="css/header.css?v=20260717">
+  <link rel="stylesheet" href="css/base.css?v=20261128">
+  <link rel="stylesheet" href="css/components.css?v=20261128">
+  <link rel="stylesheet" href="css/layout.css?v=20261128">
+  <link rel="stylesheet" href="css/variables.css?v=20261128">
+  <link rel="stylesheet" href="css/header.css?v=20261128">
   <style>
     /* ── Page header ── */
     .cart-header {
@@ -18,7 +18,7 @@
       padding: 2rem 0;
     }
     .cart-header h1 { color: var(--color-text); font-size: 1.75rem; margin-bottom: .2rem; }
-    .cart-header p  { color: var(--color-primary); font-size: .9rem; }
+    .cart-header p  { color: var(--color-accent-text); font-size: .9rem; }
 
     /* ── Layout ── */
     .cart-layout {
@@ -58,7 +58,7 @@
       border-bottom: 1px solid var(--border);
       transition: background var(--transition);
     }
-    .cart-row:hover { background: rgba(200,169,110,.03); }
+    .cart-row:hover { background: var(--gaia-surface); }
 
     .cart-row__img img {
       width: 80px; height: 80px; object-fit: cover;
@@ -73,7 +73,7 @@
     .cart-row__price   { text-align: center; font-size: .9rem; color: var(--text-light); }
     .cart-row__subtotal {
       text-align: right; font-weight: 600;
-      color: var(--primary-dark); font-size: .95rem;
+      color: var(--color-accent-text); font-size: .95rem;
     }
     .cart-row__qty {
       display: flex; align-items: center; justify-content: center; gap: .4rem;
@@ -103,9 +103,9 @@
     /* ── WhatsApp FAB ── */
     .whatsapp-fab {
       position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 1000;
-      width: 56px; height: 56px; background: #25d366; border-radius: 50%;
+      width: 56px; height: 56px; background: var(--gaia-whatsapp); border-radius: 50%;
       display: none; align-items: center; justify-content: center;
-      font-size: 1.6rem; box-shadow: 0 4px 18px rgba(37,211,102,.4);
+      font-size: 1.6rem; box-shadow: 0 4px 18px var(--gaia-whatsapp-glow);
       text-decoration: none; transition: transform var(--transition), box-shadow var(--transition);
     }
     .whatsapp-fab:hover { transform: scale(1.1); }
@@ -211,17 +211,18 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="footer__bottom">
+      <img class="footer__logo" src="assets/brand/gaia-logo-oscuro.png" alt="GAIA" width="533" height="208">
+        <div class="footer__bottom">
         <span>© 2025 Gaia Bolivia Beauty. Todos los derechos reservados.</span>
-        <a href="tienda.html" style="color:var(--color-primary)">← Seguir comprando</a>
+        <a href="tienda.html" style="color:var(--color-accent-text)">← Seguir comprando</a>
       </div>
     </div>
   </footer>
 
   <a class="whatsapp-fab" href="#" data-whatsapp aria-label="WhatsApp">💬</a>
 
-  <script src="js/api.js?v=20260717"></script>
-  <script src="js/cart.js?v=20260717"></script>
-  <script src="js/app.js?v=20260717"></script>
+  <script src="js/api.js?v=20261128"></script>
+  <script src="js/cart.js?v=20261128"></script>
+  <script src="js/app.js?v=20261128"></script>
 </body>
 </html>

@@ -7,13 +7,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
   <meta name="description" content="Tienda de ropa femenina en Santa Cruz de la Sierra, Bolivia. Vestidos, blusas, pantalones y más.">
-  <link rel="stylesheet" href="css/base.css?v=20260717">
-  <link rel="stylesheet" href="css/components.css?v=20260717">
-  <link rel="stylesheet" href="css/layout.css?v=20260717">
-  <link rel="stylesheet" href="css/variables.css?v=20260717">
-  <link rel="stylesheet" href="css/header.css?v=20260717">
-  <link rel="stylesheet" href="css/products.css?v=20260717">
-  <link rel="stylesheet" href="css/home.css?v=20260812">
+  <link rel="stylesheet" href="css/base.css?v=20261128">
+  <link rel="stylesheet" href="css/components.css?v=20261128">
+  <link rel="stylesheet" href="css/layout.css?v=20261128">
+  <link rel="stylesheet" href="css/variables.css?v=20261128">
+  <link rel="stylesheet" href="css/header.css?v=20261128">
+  <link rel="stylesheet" href="css/products.css?v=20261128">
+  <link rel="stylesheet" href="css/home.css?v=20261128">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <style>
@@ -43,13 +43,13 @@
     .ix-slides { display: flex; transition: transform .4s cubic-bezier(.4,0,.2,1); }
     .ix-slide { min-width: 100%; }
     .ix-review-card {
-      background: #fff;
+      background: var(--gaia-page);
       border: 1px solid var(--color-border);
       padding: 2.5rem 2rem;
       text-align: center;
     }
     .ix-stars {
-      color: var(--color-primary); font-size: 1rem;
+      color: var(--color-accent-text); font-size: 1rem;
       letter-spacing: .1em; margin-bottom: 1.25rem;
     }
     .ix-review-text {
@@ -84,12 +84,12 @@
     .ix-slider-arrow {
       position: absolute; top: 50%; transform: translateY(-50%);
       width: 40px; height: 40px; border-radius: 50%;
-      background: #fff; border: 1px solid var(--color-border);
+      background: var(--color-field-bg); border: 1px solid var(--color-border);
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; font-size: 1.1rem; color: var(--color-text);
       transition: border-color .2s, color .2s; z-index: 2;
     }
-    .ix-slider-arrow:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .ix-slider-arrow:hover { border-color: var(--color-primary); color: var(--color-accent-text); }
     .ix-slider-arrow.prev { left: 0; }
     .ix-slider-arrow.next { right: 0; }
     @media (max-width: 640px) { .ix-slider-arrow { display: none; } }
@@ -98,7 +98,7 @@
     .ix-benefits {
       border-top: 1px solid var(--color-border);
       border-bottom: 1px solid var(--color-border);
-      background: #fff;
+      background: var(--gaia-surface);
       padding: 2.75rem 0;
     }
     .ix-benefits-grid {
@@ -140,7 +140,7 @@
     }
     .ix-instagram-heading a {
       font-family: var(--font-sans); font-size: .8rem;
-      color: var(--color-primary); font-weight: 500; letter-spacing: .04em;
+      color: var(--color-accent-text); font-weight: 500; letter-spacing: .04em;
     }
     .ix-instagram-heading a:hover { text-decoration: underline; }
     .ix-insta-grid {
@@ -161,12 +161,12 @@
     .ix-insta-item:hover img { transform: scale(1.08); }
     .ix-insta-overlay {
       position: absolute; inset: 0;
-      background: rgba(199,130,113,.6);
+      background: var(--gaia-scrim);
       display: flex; align-items: center; justify-content: center;
       opacity: 0; transition: opacity .3s;
     }
     .ix-insta-item:hover .ix-insta-overlay { opacity: 1; }
-    .ix-insta-overlay svg { width: 32px; height: 32px; stroke: #fff; fill: none; }
+    .ix-insta-overlay svg { width: 32px; height: 32px; stroke: var(--gaia-white); fill: none; }
   </style>
 </head>
 <body data-page="home">
@@ -336,7 +336,7 @@
                   <p class="ix-review-text">"Compré el vestido floral y quedé enamorada. La calidad es increíble y llegó súper rápido. ¡Definitivamente volvería a comprar!"</p>
                   <div class="ix-reviewer">
                     <img class="ix-reviewer__avatar" loading="lazy"
-                         src="https://placehold.co/96x96/e8b4a6/ffffff?text=V" alt="Valentina M.">
+                         src="https://placehold.co/96x96/CCB8A1/3B3229?text=V" alt="Valentina M.">
                     <div>
                       <span class="ix-reviewer__name">Valentina M.</span>
                       <span class="ix-reviewer__city">Santa Cruz de la Sierra</span>
@@ -351,7 +351,7 @@
                   <p class="ix-review-text">"Hermosa ropa y atención excelente. Me asesoraron para elegir la talla correcta y el envío llegó en perfectas condiciones."</p>
                   <div class="ix-reviewer">
                     <img class="ix-reviewer__avatar" loading="lazy"
-                         src="https://placehold.co/96x96/c78271/ffffff?text=S" alt="Sofía R.">
+                         src="https://placehold.co/96x96/CCB8A1/3B3229?text=S" alt="Sofía R.">
                     <div>
                       <span class="ix-reviewer__name">Sofía R.</span>
                       <span class="ix-reviewer__city">La Paz</span>
@@ -366,7 +366,7 @@
                   <p class="ix-review-text">"Me encantan las prendas de Gaia. Son exactamente como en las fotos, los colores son preciosos y la tela muy cómoda."</p>
                   <div class="ix-reviewer">
                     <img class="ix-reviewer__avatar" loading="lazy"
-                         src="https://placehold.co/96x96/a5604f/ffffff?text=C" alt="Camila T.">
+                         src="https://placehold.co/96x96/CCB8A1/3B3229?text=C" alt="Camila T.">
                     <div>
                       <span class="ix-reviewer__name">Camila T.</span>
                       <span class="ix-reviewer__city">Cochabamba</span>
@@ -436,27 +436,27 @@
         </div>
         <div class="ix-insta-grid">
           <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/c78271/ffffff?text=Gaia" alt="Instagram Gaia Bolivia 1">
+            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 1">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
           <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/e8b4a6/ffffff?text=Gaia" alt="Instagram Gaia Bolivia 2">
+            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 2">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
           <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/a5604f/ffffff?text=Gaia" alt="Instagram Gaia Bolivia 3">
+            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 3">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
           <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/f0e0db/c78271?text=Gaia" alt="Instagram Gaia Bolivia 4">
+            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 4">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
           <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/c78271/fdf8f6?text=Gaia" alt="Instagram Gaia Bolivia 5">
+            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 5">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
           <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/e8b4a6/2d2d2d?text=Gaia" alt="Instagram Gaia Bolivia 6">
+            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 6">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
         </div>
@@ -470,8 +470,7 @@
     <div class="footer-inner">
 
       <div class="footer-brand">
-        <img src="assets/gaia-logo-header.png" alt="Gaia Bolivia" style="height:44px;width:auto;display:block;margin-bottom:14px;border-radius:8px"
-             onerror="this.style.display='none'">
+        <img src="assets/brand/gaia-logo-oscuro.png" alt="GAIA" width="533" height="208">
         <p class="footer-tagline">Moda femenina con estilo y elegancia. Vestidos, blusas y más, diseñados para la mujer boliviana moderna.</p>
         <div class="footer-social">
           <a href="#" data-instagram aria-label="Instagram">
@@ -530,7 +529,7 @@
   <!-- ── WHATSAPP FAB ────────────────────────────────────────────────────── -->
   <a class="whatsapp-fab" href="#" data-whatsapp
      aria-label="Contactar por WhatsApp" title="WhatsApp">
-    <svg style="width:28px;height:28px;fill:#fff" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <svg style="width:28px;height:28px;fill:var(--gaia-white)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
       <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.554 4.122 1.523 5.854L.057 23.142a.5.5 0 00.611.612l5.288-1.467A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.677-.523-5.193-1.43l-.371-.22-3.838 1.065 1.064-3.837-.241-.385A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
     </svg>
@@ -539,10 +538,10 @@
   <!-- Hook oculto para app.js (descripción de tienda + datos de contacto) -->
   <span id="store-description" style="display:none"></span>
 
-  <script src="js/api.js?v=20260717"></script>
-  <script src="js/cart.js?v=20260717"></script>
-  <script src="js/animations.js?v=20260717"></script>
-  <script src="js/app.js?v=20260812"></script>
+  <script src="js/api.js?v=20261128"></script>
+  <script src="js/cart.js?v=20261128"></script>
+  <script src="js/animations.js?v=20261128"></script>
+  <script src="js/app.js?v=20261128"></script>
 
   <script>
     // ── Slider de testimonios ─────────────────────────────────────────────

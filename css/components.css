@@ -17,18 +17,18 @@
 }
 .btn-primary:hover {
   background: var(--color-primary-dark);
-  box-shadow: 0 4px 12px rgba(199,130,113,0.35);
+  box-shadow: 0 4px 12px var(--gaia-ring);
 }
 
 .btn-secondary {
   background: var(--color-text); color: var(--color-white);
 }
-.btn-secondary:hover { background: #444; }
+.btn-secondary:hover { background: var(--gaia-primary-hover); }
 
 .btn-outline {
   background: transparent;
   border: 1.5px solid var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-accent-text);
 }
 .btn-outline:hover {
   background: var(--color-primary);
@@ -38,7 +38,7 @@
 .btn-ghost {
   background: transparent; color: var(--color-text-muted);
 }
-.btn-ghost:hover { color: var(--color-primary); }
+.btn-ghost:hover { color: var(--gaia-ink); }
 
 .btn-sm { padding: .5rem 1.1rem; font-size: .8rem; }
 .btn-lg { padding: 1rem 2.5rem; font-size: 1rem; }
@@ -50,7 +50,7 @@
 
 /* ── Product Card ─────────────────────────────────────────────────────────── */
 .product-card {
-  background: var(--white);
+  background: var(--gaia-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -88,7 +88,7 @@
   position: absolute;
   inset: auto 0 0 0;
   padding: 1rem .8rem .8rem;
-  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 100%);
+  background: linear-gradient(180deg, var(--gaia-clear) 0%, var(--gaia-scrim) 100%);
   opacity: 0;
   transition: opacity var(--transition);
 }
@@ -97,7 +97,7 @@
 }
 .btn-add-cart {
   width: 100%;
-  background: #fff;
+  background: var(--gaia-white);
   color: var(--color-text);
   border-radius: 999px;
   padding: .55rem .8rem;
@@ -105,8 +105,8 @@
   font-weight: 600;
 }
 .btn-add-cart:hover {
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--gaia-primary);
+  color: var(--gaia-white);
 }
 
 .product-card__badge {
@@ -126,20 +126,20 @@
   pointer-events: none;
 }
 .product-card__badge--sale {
-  background: #8b1a1a;
-  color: #fff;
+  background: var(--gaia-accent);
+  color: var(--gaia-ink);
 }
 .product-card__badge--out {
-  background: #111;
-  color: #fff;
+  background: var(--gaia-ink);
+  color: var(--gaia-white);
 }
 .product-card__badge--new {
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--gaia-accent);
+  color: var(--gaia-ink);
 }
 .product-card__badge--bestseller {
-  background: #2d2a28;
-  color: #fff;
+  background: var(--gaia-accent);
+  color: var(--gaia-ink);
 }
 .product-card__transfer {
   margin: .2rem 0 0;
@@ -154,7 +154,7 @@
 }
 .product-card__category {
   font-size: .7rem; font-weight: 500; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--color-primary);
+  text-transform: uppercase; color: var(--color-accent-text);
   margin-bottom: .25rem;
 }
 .product-card__name {
@@ -169,7 +169,7 @@
 }
 .product-card__price {
   font-size: 1.1rem; font-weight: 600;
-  color: var(--primary-dark);
+  color: var(--color-accent-text);
 }
 .product-card__price span {
   font-size: .8rem; font-weight: 400; color: var(--text-light);
@@ -190,7 +190,7 @@
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  border: 1px solid rgba(0,0,0,.18);
+  border: 1px solid var(--gaia-swatch-edge);
   display: inline-block;
 }
 .swatch-more {
@@ -205,7 +205,7 @@
 .form-label {
   font-size: .85rem; font-weight: 500; color: var(--color-text);
 }
-.form-label .req { color: var(--color-primary); }
+.form-label .req { color: var(--color-accent-text); }
 
 .form-input,
 .form-select,
@@ -213,7 +213,7 @@
   padding: .75rem 1rem;
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius);
-  background: var(--white);
+  background: var(--color-field-bg);
   color: var(--color-text);
   font-size: .9rem;
   transition: border-color var(--transition), box-shadow var(--transition);
@@ -224,12 +224,12 @@
 .form-textarea:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(199,130,113,0.15);
+  box-shadow: 0 0 0 3px var(--gaia-ring);
 }
 .form-input.error,
-.form-select.error { border-color: #f44336; }
+.form-select.error { border-color: var(--gaia-error); }
 
-.form-error { font-size: .78rem; color: #f44336; }
+.form-error { font-size: .78rem; color: var(--gaia-error); }
 .form-hint  { font-size: .78rem; color: var(--color-text-muted); }
 
 .form-textarea { resize: vertical; min-height: 100px; }
@@ -248,7 +248,7 @@
 .pill {
   display: inline-flex; align-items: center; gap: .3rem;
   padding: .3rem .8rem;
-  background: var(--color-primary-pale);
+  background: var(--gaia-accent);
   border: 1px solid var(--color-border);
   border-radius: 999px;
   font-size: .78rem; font-weight: 500;
@@ -286,7 +286,7 @@
   font-size: .78rem; color: var(--color-text-muted); margin-top: .1rem;
 }
 .cart-item__price {
-  font-weight: 600; color: var(--color-primary-dark);
+  font-weight: 600; color: var(--color-accent-text);
 }
 .cart-item__qty {
   display: flex; align-items: center; gap: .5rem; margin-top: .5rem;
@@ -298,7 +298,7 @@
   font-size: 1rem; color: var(--secondary);
   transition: border-color var(--transition);
 }
-.qty-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.qty-btn:hover { border-color: var(--color-primary); color: var(--color-accent-text); }
 .qty-value { min-width: 24px; text-align: center; font-weight: 600; }
 
 .cart-item__remove {
@@ -306,11 +306,11 @@
   transition: color var(--transition);
   align-self: flex-start;
 }
-.cart-item__remove:hover { color: #f44336; }
+.cart-item__remove:hover { color: var(--gaia-error); }
 
 /* ── Order Summary Box ────────────────────────────────────────────────────── */
 .order-summary {
-  background: var(--white);
+  background: var(--gaia-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
@@ -337,13 +337,13 @@
 
 /* ── Page hero strip ──────────────────────────────────────────────────────── */
 .page-hero {
-  background: linear-gradient(135deg, var(--color-bg-soft) 0%, var(--color-primary-pale) 100%);
+  background: var(--gaia-surface);
   color: var(--color-text);
   padding: 3rem 1.5rem;
   text-align: center;
 }
 .page-hero h1 { color: var(--color-text); margin-bottom: .5rem; }
-.page-hero p  { color: var(--color-primary); font-size: .95rem; }
+.page-hero p  { color: var(--color-accent-text); font-size: .95rem; }
 
 /* ── Empty state ──────────────────────────────────────────────────────────── */
 .empty-state {
@@ -371,7 +371,7 @@
 .step__dot {
   width: 32px; height: 32px; border-radius: 50%;
   border: 2px solid var(--color-border);
-  background: var(--white);
+  background: var(--color-field-bg);
   display: flex; align-items: center; justify-content: center;
   font-size: .8rem; font-weight: 600; color: var(--color-text-muted);
   position: relative; z-index: 1;
@@ -380,7 +380,7 @@
 .step.active  .step__dot { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
 .step.done    .step__dot { background: var(--color-text); border-color: var(--color-text); color: var(--color-white); }
 .step__label  { font-size: .7rem; color: var(--color-text-muted); text-align: center; }
-.step.active  .step__label { color: var(--color-primary); font-weight: 500; }
+.step.active  .step__label { color: var(--color-accent-text); font-weight: 500; }
 
 .step-line {
   flex: 1; height: 2px;
@@ -388,3 +388,17 @@
   margin-bottom: 1.3rem;
 }
 .step-line.done { background: var(--color-text); }
+
+/* ── Superficies beige ───────────────────────────────────────────────────────
+   Sobre #E7DBCB el color primario no llega a 4,5:1 (4,09): enlaces y precios
+   usan el tono hover (5,06). */
+.product-card, .order-summary, .filter-panel, .sidebar, .page-hero, .surface,
+.site-footer, .footer, .section-lifestyle, .ix-testimonios, .ix-benefits, .ix-instagram,
+.cart-header, .cta-banner, .values-section {
+  --color-accent-text: var(--gaia-primary-hover);
+}
+.btn:focus-visible, a:focus-visible, button:focus-visible, [tabindex]:focus-visible,
+input[type="radio"]:focus-visible, select:focus-visible {
+  outline: 2px solid var(--gaia-ink);
+  outline-offset: 2px;
+}
