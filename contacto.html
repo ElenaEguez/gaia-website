@@ -217,52 +217,49 @@
   <!-- ── HEADER ── -->
   <header class="site-header" id="site-header" role="banner">
     <div class="header-inner">
-      <a href="index.html" class="site-logo" aria-label="Gaia Bolivia — Inicio">
-        <img src="assets/gaia-logo-header.png" alt="Gaia Bolivia" class="site-logo__img"
-             onerror="this.style.display='none'">
+
+      <a href="index.html" class="site-logo">
+        <img src="assets/brand/gaia-logo-blanco.png" alt="GAIA" class="site-logo__img" width="533" height="208">
       </a>
+
       <ul class="main-nav" id="main-nav" role="list">
-        <li class="nav-item has-dropdown">
-          <div class="nav-dropdown-head">
-            <a href="tienda.html" class="nav-link">Tienda</a>
-            <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Categorías de la tienda">
-              <span class="chevron" aria-hidden="true">▾</span>
-            </button>
-          </div>
-          <ul class="dropdown-menu" role="list">
-            <li><a href="tienda.html">Ver Todo</a></li>
-            <li><a href="tienda.html?category=vestidos">Vestidos</a></li>
-            <li><a href="tienda.html?category=blusas">Blusas &amp; Tops</a></li>
-            <li><a href="tienda.html?category=pantalones">Pantalones</a></li>
-            <li><a href="tienda.html?category=faldas">Faldas</a></li>
-            <li><a href="tienda.html?category=accesorios">Accesorios</a></li>
-          </ul>
-        </li>
-        <li class="nav-item"><a href="tienda.html?category=vestidos" class="nav-link">Vestidos</a></li>
-        <li class="nav-item"><a href="nosotros.html" class="nav-link">Nosotros</a></li>
-        <li class="nav-item"><a href="contacto.html" class="nav-link active">Contacto</a></li>
+        <li class="nav-item"><a href="index.html" class="nav-link">Página <br>principal</a></li>
+        <li class="nav-item"><a href="tienda.html" class="nav-link">Tienda</a></li>
+        <li class="nav-item"><a href="index.html#catalogo" class="nav-link">Catálogo</a></li>
+        <li class="nav-item"><a href="nosotros.html" class="nav-link">Quiénes <br>somos</a></li>
       </ul>
 
       <div class="search-bar" id="search-bar" role="search">
-        <input id="search-input" type="text" placeholder="Buscar" autocomplete="off" aria-label="Buscar productos">
-        <span class="search-bar__icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
-        </span>
-        <button id="search-close" class="search-bar__close" aria-label="Cerrar búsqueda">✕</button>
+        <input id="search-input" type="text" placeholder="BUSCAR"
+               autocomplete="off" aria-label="Buscar productos">
+        <button type="button" class="search-bar__submit" id="search-submit" aria-label="Buscar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16.5" y1="16.5" x2="22" y2="22"/>
+          </svg>
+        </button>
       </div>
 
       <div class="header-actions">
-        <button class="btn-icon btn-search btn-search-mobile" aria-label="Buscar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
-        </button>
-        <a href="carrito.html" class="btn-icon" aria-label="Ver carrito" style="position:relative;text-decoration:none;color:inherit">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <a href="carrito.html" class="btn-icon" aria-label="Ver carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
           <span class="cart-count" id="cart-count" data-count="0">0</span>
+        </a>
+        <a href="contacto.html" class="btn-icon" aria-label="Contacto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+          </svg>
         </a>
         <button class="btn-menu" id="btn-menu" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">
           <span></span><span></span><span></span>
         </button>
       </div>
+
     </div>
   </header>
 

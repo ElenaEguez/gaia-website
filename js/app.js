@@ -39,13 +39,15 @@ function initSiteSearch() {
     submitSearch();
   });
 
-  var searchBtn = document.querySelector('.btn-search');
+  // Lupa dentro de la caja: busca; vacía fuera de la tienda, solo enfoca
+  var searchBtn = document.querySelector('#search-submit');
   if (searchBtn) {
     searchBtn.addEventListener('click', function () {
-      input.focus({ preventScroll: false });
-      try {
-        input.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } catch (_) {}
+      if (!input.value.trim() && document.body.dataset.page !== 'tienda') {
+        input.focus();
+        return;
+      }
+      submitSearch();
     });
   }
 
@@ -59,184 +61,6 @@ function initSiteSearch() {
       }
     });
   }
-}
-
-/**
- * Submenú "Tienda": clic / Escape / clic fuera.
- * Hover lo maneja CSS (:hover). Compatible con mega-menú desktop.
- */
-function initNavDropdowns() {
-  var items = document.querySelectorAll('.nav-item.has-dropdown');
-  if (!items.length) return;
-
-  function closeAll() {
-    items.forEach(function (item) {
-      item.classList.remove('is-open');
-      var t = item.querySelector('.nav-dropdown-toggle');
-      if (t) t.setAttribute('aria-expanded', 'false');
-    });
-  }
-
-  items.forEach(function (item) {
-    var toggle = item.querySelector('.nav-dropdown-toggle');
-    var menu = item.querySelector('.dropdown-menu');
-    if (toggle) {
-      toggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var willOpen = !item.classList.contains('is-open');
-        closeAll();
-        if (willOpen) {
-          item.classList.add('is-open');
-          toggle.setAttribute('aria-expanded', 'true');
-        }
-      });
-    }
-    if (menu) {
-      menu.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (e.target.closest('a')) closeAll();
-      });
-    }
-  });
-
-  document.addEventListener('click', function () {
-    closeAll();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeAll();
-  });
-}
-
-/**
- * Orden alfabético de categorías para UI (es, ignora acentos/mayúsculas).
- * No muta el array original.
- */
-function sortCategoriesByName(cats) {
-  return (cats || []).slice().sort(function (a, b) {
-    return String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' });
-  });
-}
-
-/**
- * Nav de categorías:
- * - Desktop: hasta 3 destacadas top-level + mega-menú bajo TIENDA con todas.
- * - Móvil: lista completa top-level en el drawer (sin cambios de UX).
- * Usa ?category=<id> — mismo formato que home/filtros.
- */
-function initNavCategories() {
-  var CATEGORIAS_DESTACADAS = [13, 21, 10]; // VESTIDOS CORTOS, BIKINIS, BLUSAS — editable
-
-  var page = document.body && document.body.dataset.page;
-  if (page === 'checkout' || page === 'confirmacion') return;
-
-  var nav = document.getElementById('main-nav');
-  if (!nav || typeof GaiaAPI === 'undefined' || !GaiaAPI.getCategories) return;
-
-  function isFixedNavItem(li) {
-    if (!li || !li.classList) return false;
-    if (li.classList.contains('has-dropdown')) return true;
-    var a = li.querySelector('a.nav-link');
-    var href = (a && a.getAttribute('href')) || '';
-    return /nosotros\.html|contacto\.html/i.test(href);
-  }
-
-  function isCategoryNavItem(li) {
-    if (!li || isFixedNavItem(li)) return false;
-    if (li.classList.contains('nav-item--category')) return true;
-    var a = li.querySelector('a.nav-link');
-    var href = (a && a.getAttribute('href')) || '';
-    return href.indexOf('tienda.html?category=') !== -1 || href.indexOf('category=') !== -1;
-  }
-
-  function makeCatLink(href, label) {
-    var a = document.createElement('a');
-    a.href = href;
-    a.textContent = label;
-    return a;
-  }
-
-  function makeTopLevelCat(c, extraClass) {
-    var li = document.createElement('li');
-    li.className = 'nav-item nav-item--category' + (extraClass ? ' ' + extraClass : '');
-    var a = makeCatLink(
-      'tienda.html?category=' + encodeURIComponent(String(c.id)),
-      c.name || ('Categoría ' + c.id)
-    );
-    a.className = 'nav-link';
-    li.appendChild(a);
-    return li;
-  }
-
-  GaiaAPI.getCategories().then(function (cats) {
-    if (!cats || !cats.length) return;
-
-    var catsSorted = sortCategoriesByName(cats);
-
-    // Mega-menú / dropdown: Ver Todo + todas las categorías (A–Z)
-    var dropdown = nav.querySelector('.nav-item.has-dropdown .dropdown-menu');
-    if (dropdown) {
-      dropdown.classList.add('mega-menu');
-      dropdown.setAttribute('role', 'list');
-      while (dropdown.firstChild) dropdown.removeChild(dropdown.firstChild);
-
-      var verLi = document.createElement('li');
-      verLi.className = 'mega-menu__ver-todo';
-      verLi.appendChild(makeCatLink('tienda.html', 'Ver Todo'));
-      dropdown.appendChild(verLi);
-
-      catsSorted.forEach(function (c) {
-        if (!c || c.id == null) return;
-        var li = document.createElement('li');
-        li.className = 'mega-menu__item';
-        li.appendChild(makeCatLink(
-          'tienda.html?category=' + encodeURIComponent(String(c.id)),
-          c.name || ('Categoría ' + c.id)
-        ));
-        dropdown.appendChild(li);
-      });
-    }
-
-    // Quitar top-level hardcodeados / previos
-    Array.prototype.slice.call(nav.children).forEach(function (li) {
-      if (isCategoryNavItem(li)) li.parentNode.removeChild(li);
-    });
-
-    var anchor = null;
-    Array.prototype.slice.call(nav.children).forEach(function (li) {
-      if (!anchor && isFixedNavItem(li) && !li.classList.contains('has-dropdown')) {
-        anchor = li;
-      }
-    });
-
-    var featuredIds = CATEGORIAS_DESTACADAS.slice(0, 3);
-    var featuredSet = {};
-    featuredIds.forEach(function (id) { featuredSet[String(id)] = true; });
-
-    var frag = document.createDocumentFragment();
-
-    // Destacadas: orden manual de CATEGORIAS_DESTACADAS (no alfabético)
-    featuredIds.forEach(function (id) {
-      var found = null;
-      for (var i = 0; i < cats.length; i++) {
-        if (String(cats[i].id) === String(id)) { found = cats[i]; break; }
-      }
-      if (found) frag.appendChild(makeTopLevelCat(found, 'nav-item--featured'));
-    });
-
-    // Resto móvil: A–Z. Desktop las oculta vía CSS.
-    catsSorted.forEach(function (c) {
-      if (!c || c.id == null) return;
-      if (featuredSet[String(c.id)]) return;
-      frag.appendChild(makeTopLevelCat(c, 'nav-item--mobile-only'));
-    });
-
-    if (anchor) nav.insertBefore(frag, anchor);
-    else nav.appendChild(frag);
-  }).catch(function () {
-    // Fallback: menú HTML estático intacto
-  });
 }
 
 /**
@@ -257,14 +81,6 @@ function initMobileNav() {
     document.body.appendChild(overlay);
   }
 
-  function closeDropdownsInNav() {
-    nav.querySelectorAll('.nav-item.has-dropdown.is-open').forEach(function (li) {
-      li.classList.remove('is-open');
-      var t = li.querySelector('.nav-dropdown-toggle');
-      if (t) t.setAttribute('aria-expanded', 'false');
-    });
-  }
-
   function setOpen(open) {
     var o = !!open;
     header.classList.toggle('is-nav-open', o);
@@ -274,7 +90,6 @@ function initMobileNav() {
     btn.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú');
     overlay.classList.toggle('nav-overlay--visible', o);
     overlay.setAttribute('aria-hidden', o ? 'false' : 'true');
-    if (!o) closeDropdownsInNav();
   }
 
   btn.addEventListener('click', function (e) {
@@ -294,7 +109,7 @@ function initMobileNav() {
     if (e.key === 'Escape' && header.classList.contains('is-nav-open')) setOpen(false);
   });
 
-  var mql = window.matchMedia('(min-width: 901px)');
+  var mql = window.matchMedia('(min-width: 1025px)');
   function onBreakChange() {
     if (mql.matches) setOpen(false);
   }
@@ -344,6 +159,7 @@ function initNavbar() {
     var href = a.getAttribute('href');
     if (href && (href === current || (current === '' && href === 'index.html'))) {
       a.classList.add('active');
+      a.setAttribute('aria-current', 'page');
     }
   });
 }
@@ -793,6 +609,11 @@ async function initHome() {
     }
   } catch (_) {
     if (newArrivalsGrid) newArrivalsGrid.innerHTML = '';
+  }
+
+  if (location.hash === '#catalogo') {
+    var catalogo = document.getElementById('catalogo');
+    if (catalogo) catalogo.scrollIntoView();
   }
 }
 
@@ -2066,8 +1887,6 @@ window.switchImg = function (src, thumbEl) {
 document.addEventListener('DOMContentLoaded', function () {
   initNavbar();
   initMobileNav();
-  initNavDropdowns();
-  initNavCategories();
   initSiteSearch();
   _initStoreLinks();
 

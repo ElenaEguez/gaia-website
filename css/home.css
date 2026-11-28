@@ -143,22 +143,6 @@
   to { background-position: -200% 0; }
 }
 
-.cart-count {
-  position: absolute;
-  top: -5px;
-  right: -6px;
-  min-width: 17px;
-  height: 17px;
-  border-radius: 999px;
-  background: var(--color-primary);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: .62rem;
-  font-weight: 700;
-}
-
 @media (max-width: 980px) {
   .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -169,3 +153,5 @@
   .categories-grid { grid-template-columns: 1fr; }
   .cat-visual-card { min-height: 230px; }
 }
+
+#catalogo { scroll-margin-top: 96px; }
