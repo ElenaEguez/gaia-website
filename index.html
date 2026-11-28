@@ -229,15 +229,22 @@
   <main>
 
     <!-- ── HERO PORTADA ───────────────────────────────────────────────── -->
-    <a href="tienda.html" class="hero-slim hero-slim--link" aria-label="Nueva colección — Ver tienda">
-      <img
-        src="assets/portada-gaia.png"
-        alt="Nueva colección Gaia Bolivia"
-        class="hero-slim__img"
-        width="1007"
-        height="532"
-        fetchpriority="high"
-      >
+    <a href="tienda.html" class="hero-slim hero-slim--link" aria-label="Nueva colección GAIA — ver tienda">
+      <!-- La imagen se muestra completa: el texto va dentro y no debe recortarse -->
+      <picture>
+        <source type="image/webp" sizes="100vw"
+                srcset="assets/brand/portada-640.webp 640w, assets/brand/portada-1280.webp 1280w">
+        <img
+          src="assets/brand/portada-1280.jpg"
+          srcset="assets/brand/portada-640.jpg 640w, assets/brand/portada-1280.jpg 1280w"
+          sizes="100vw"
+          alt="Nueva colección GAIA: outfits tendencia"
+          class="hero-slim__img"
+          width="1280"
+          height="677"
+          fetchpriority="high"
+        >
+      </picture>
     </a>
 
     <!-- ── MÁS VENDIDOS ───────────────────────────────────────────────── -->
