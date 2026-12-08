@@ -7,13 +7,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
   <meta name="description" content="Tienda de ropa femenina en Santa Cruz de la Sierra, Bolivia. Vestidos, blusas, pantalones y más.">
-  <link rel="stylesheet" href="css/base.css?v=20261128">
-  <link rel="stylesheet" href="css/components.css?v=20261128">
-  <link rel="stylesheet" href="css/layout.css?v=20261128">
-  <link rel="stylesheet" href="css/variables.css?v=20261128">
-  <link rel="stylesheet" href="css/header.css?v=20261128">
-  <link rel="stylesheet" href="css/products.css?v=20261128">
-  <link rel="stylesheet" href="css/home.css?v=20261128">
+  <link rel="stylesheet" href="css/base.css?v=20261208">
+  <link rel="stylesheet" href="css/components.css?v=20261208">
+  <link rel="stylesheet" href="css/layout.css?v=20261208">
+  <link rel="stylesheet" href="css/variables.css?v=20261208">
+  <link rel="stylesheet" href="css/header.css?v=20261208">
+  <link rel="stylesheet" href="css/products.css?v=20261208">
+  <link rel="stylesheet" href="css/home.css?v=20261208">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <style>
@@ -247,13 +247,13 @@
       </picture>
     </a>
 
-    <!-- ── MÁS VENDIDOS ───────────────────────────────────────────────── -->
+    <!-- ── NUEVA COLECCIÓN ───────────────────────────────────────────────── -->
     <section class="section-products">
       <div class="section-header">
-        <h2 class="section-title">Más vendidos</h2>
-        <a href="tienda.html" class="section-link">Ver todo &rarr;</a>
+        <h2 class="section-title">Nueva colección</h2>
+        <a href="tienda.html?ordering=-id" class="section-link">Ver todo &rarr;</a>
       </div>
-      <div class="products-grid" id="best-sellers" aria-live="polite">
+      <div class="products-grid" id="new-collection" aria-live="polite">
         <div class="product-skeleton"></div>
         <div class="product-skeleton"></div>
         <div class="product-skeleton"></div>
@@ -272,13 +272,13 @@
       </div>
       <div class="categories-grid" id="categories-visual" aria-live="polite">
         <!-- Fallback estático; app.js reemplaza con datos de API -->
-        <a href="tienda.html?category=33" class="cat-visual-card">
-          <img class="cat-visual-card__img" src="assets/cat-jackets.png" alt="Jackets" loading="lazy">
+        <a href="tienda.html?search=vestido" class="cat-visual-card">
+          <img class="cat-visual-card__img" src="assets/cat-vestidos.webp" alt="Vestidos" loading="lazy">
           <div class="cat-visual-card__overlay"></div>
-          <span class="cat-visual-card__label">JACKETS</span>
+          <span class="cat-visual-card__label">VESTIDOS</span>
         </a>
         <a href="tienda.html?category=31" class="cat-visual-card">
-          <img class="cat-visual-card__img" src="assets/cat-corset.png" alt="Corset" loading="lazy">
+          <img class="cat-visual-card__img" src="assets/cat-corset.webp" alt="Corset" loading="lazy">
           <div class="cat-visual-card__overlay"></div>
           <span class="cat-visual-card__label">CORSET</span>
         </a>
@@ -288,7 +288,7 @@
           <span class="cat-visual-card__label">ACCESORIO</span>
         </a>
         <a href="tienda.html?category=21" class="cat-visual-card">
-          <img class="cat-visual-card__img" src="assets/cat-bikinis.png" alt="Bikinis" loading="lazy">
+          <img class="cat-visual-card__img" src="assets/cat-bikinis.webp" alt="Bikinis" loading="lazy">
           <div class="cat-visual-card__overlay"></div>
           <span class="cat-visual-card__label">BIKINIS</span>
         </a>
@@ -299,9 +299,9 @@
     <section class="section-lifestyle">
       <div class="lifestyle-inner">
         <p class="eyebrow">Gaia Bolivia</p>
-        <h2>Moda que<br>habla por ti</h2>
-        <p class="lifestyle-desc">Prendas diseñadas para la mujer boliviana moderna. Calidad, estilo y elegancia en cada detalle.</p>
-        <a href="tienda.html" class="btn-outline">Explorar tienda</a>
+        <h2>Las tendencias que amas, para cada ocasión.</h2>
+        <p class="lifestyle-desc">Descubrí prendas que reflejen tu personalidad, resalten tu estilo y te hagan sentir única en cada ocasión.</p>
+        <a href="tienda.html" class="btn btn-outline">Explorar tienda</a>
       </div>
     </section>
 
@@ -410,11 +410,11 @@
           </div>
           <div class="ix-benefit">
             <svg viewBox="0 0 24 24">
-              <polyline points="1 4 1 10 7 10"/>
-              <path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+              <path d="M9.5 6a2.5 2.5 0 115 0c0 1.6-2.5 1.9-2.5 4"/>
+              <path d="M12 10l9.2 6.6c1 .7.5 2.4-.8 2.4H3.6c-1.3 0-1.8-1.7-.8-2.4z"/>
             </svg>
-            <p class="ix-benefit-title">Cambios Fáciles</p>
-            <p class="ix-benefit-desc">Hasta 7 días</p>
+            <p class="ix-benefit-title">Nueva Colección</p>
+            <p class="ix-benefit-desc">Novedades cada semana</p>
           </div>
           <div class="ix-benefit">
             <svg viewBox="0 0 24 24">
@@ -432,31 +432,31 @@
       <div class="container">
         <div class="ix-instagram-heading">
           <h2>Síguenos en Instagram</h2>
-          <a href="#" data-instagram target="_blank" rel="noopener">@gaiabolivia</a>
+          <a href="https://www.instagram.com/gaiaboliviabeauty/" target="_blank" rel="noopener">@gaiaboliviabeauty</a>
         </div>
         <div class="ix-insta-grid">
-          <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 1">
+          <a href="https://www.instagram.com/gaiaboliviabeauty/" target="_blank" rel="noopener" class="ix-insta-item">
+            <img loading="lazy" src="assets/instagram/ig-1.webp" width="480" height="480" alt="Corset negro — ver en Instagram">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
-          <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 2">
+          <a href="https://www.instagram.com/gaiaboliviabeauty/" target="_blank" rel="noopener" class="ix-insta-item">
+            <img loading="lazy" src="assets/instagram/ig-2.webp" width="480" height="480" alt="Cartera tejida — ver en Instagram">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
-          <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 3">
+          <a href="https://www.instagram.com/gaiaboliviabeauty/" target="_blank" rel="noopener" class="ix-insta-item">
+            <img loading="lazy" src="assets/instagram/ig-3.webp" width="480" height="480" alt="Corset rojo de encaje — ver en Instagram">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
-          <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 4">
+          <a href="https://www.instagram.com/gaiaboliviabeauty/" target="_blank" rel="noopener" class="ix-insta-item">
+            <img loading="lazy" src="assets/instagram/ig-4.webp" width="480" height="480" alt="Corset celeste — ver en Instagram">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
-          <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 5">
+          <a href="https://www.instagram.com/gaiaboliviabeauty/" target="_blank" rel="noopener" class="ix-insta-item">
+            <img loading="lazy" src="assets/instagram/ig-5.webp" width="480" height="480" alt="Blusa con brillo — ver en Instagram">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
-          <a href="#" data-instagram target="_blank" rel="noopener" class="ix-insta-item">
-            <img loading="lazy" src="https://placehold.co/400x400/CCB8A1/3B3229?text=Gaia" alt="Instagram Gaia Bolivia 6">
+          <a href="https://www.instagram.com/gaiaboliviabeauty/" target="_blank" rel="noopener" class="ix-insta-item">
+            <img loading="lazy" src="assets/instagram/ig-6.webp" width="480" height="480" alt="Bikini azul — ver en Instagram">
             <div class="ix-insta-overlay"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
           </a>
         </div>
@@ -473,14 +473,14 @@
         <img src="assets/brand/gaia-logo-oscuro.png" alt="GAIA" width="533" height="208">
         <p class="footer-tagline">Moda femenina con estilo y elegancia. Vestidos, blusas y más, diseñados para la mujer boliviana moderna.</p>
         <div class="footer-social">
-          <a href="#" data-instagram aria-label="Instagram">
+          <a href="https://www.instagram.com/gaiaboliviabeauty/" target="_blank" rel="noopener" aria-label="Instagram">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
               <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
             </svg>
           </a>
-          <a href="#" data-facebook aria-label="Facebook">
+          <a href="https://www.facebook.com/p/GAIA-beauty-100068549104250/" target="_blank" rel="noopener" aria-label="Facebook">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
             </svg>
@@ -538,10 +538,10 @@
   <!-- Hook oculto para app.js (descripción de tienda + datos de contacto) -->
   <span id="store-description" style="display:none"></span>
 
-  <script src="js/api.js?v=20261128"></script>
-  <script src="js/cart.js?v=20261128"></script>
-  <script src="js/animations.js?v=20261128"></script>
-  <script src="js/app.js?v=20261128"></script>
+  <script src="js/api.js?v=20261208"></script>
+  <script src="js/cart.js?v=20261208"></script>
+  <script src="js/animations.js?v=20261208"></script>
+  <script src="js/app.js?v=20261208"></script>
 
   <script>
     // ── Slider de testimonios ─────────────────────────────────────────────

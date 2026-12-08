@@ -525,8 +525,47 @@ window.quickAddToCart = quickAddToCart;
 
 // ── HOME (index.html) ──────────────────────────────────────────────────────────
 
+// Categorías que no se muestran en «Nueva colección» (pedido de la clienta) — editable
+var COLECCION_EXCLUIR = [33, 25]; // CHAQUETAS - SUÉTERES, SUÉTER DE HILO
+var COLECCION_PAGINAS = 3;        // páginas recientes a revisar: muchas altas aún no tienen foto
+var COLECCION_MAX_POR_CATEGORIA = 2;
+
+async function getNewCollection(limit) {
+  var requests = [GaiaAPI.getProducts({ bestseller: true, page: 1, page_size: limit })];
+  for (var page = 1; page <= COLECCION_PAGINAS; page++) {
+    requests.push(GaiaAPI.getProducts({ ordering: '-created_at', page: page, page_size: 48 }));
+  }
+  var settled = await Promise.allSettled(requests);
+  if (settled.every(function (r) { return r.status === 'rejected'; })) throw settled[0].reason;
+
+  var seen = {};
+  function usable(r) {
+    return ((r.status === 'fulfilled' && r.value.results) || []).filter(function (p) {
+      var catId = p.category && p.category.id;
+      if (seen[p.id] || !(p.images || []).length || !productHasStock(p)) return false;
+      if (COLECCION_EXCLUIR.indexOf(catId) !== -1) return false;
+      seen[p.id] = true;
+      return true;
+    });
+  }
+  var picked = usable(settled[0]);
+  var recent = settled.slice(1).reduce(function (all, r) { return all.concat(usable(r)); }, []);
+
+  // Alterna categorías para que no salgan ocho prendas iguales seguidas
+  var perCat = {};
+  var rounds = [];
+  var rest = [];
+  recent.forEach(function (p) {
+    var key = p.category ? p.category.id : 0;
+    var n = perCat[key] = (perCat[key] || 0) + 1;
+    if (n <= COLECCION_MAX_POR_CATEGORIA) (rounds[n - 1] = rounds[n - 1] || []).push(p);
+    else rest.push(p);
+  });
+  return picked.concat.apply(picked, rounds.concat([rest])).slice(0, limit);
+}
+
 async function initHome() {
-  var bestSellersGrid = document.querySelector('#best-sellers');
+  var collectionGrid  = document.querySelector('#new-collection');
   var newArrivalsGrid = document.querySelector('#new-arrivals');
   var catsVisual      = document.querySelector('#categories-visual');
 
@@ -535,7 +574,7 @@ async function initHome() {
     if (!grid) return;
     grid.innerHTML = Array(n || 8).fill('<div class="product-skeleton"></div>').join('');
   }
-  skeletons(bestSellersGrid, 8);
+  skeletons(collectionGrid, 8);
   skeletons(newArrivalsGrid, 4);
 
   // Info de la tienda
@@ -548,18 +587,17 @@ async function initHome() {
       var fab = document.querySelector('.whatsapp-fab');
       if (fab) fab.style.display = 'flex';
     }
-    if (store.instagram) document.querySelectorAll('[data-instagram]').forEach(function (a) { a.href = store.instagram; });
-    if (store.facebook)  document.querySelectorAll('[data-facebook]').forEach(function (a) { a.href = store.facebook; });
+    // Instagram y Facebook están fijos en el HTML
     if (store.tiktok)    document.querySelectorAll('[data-tiktok]').forEach(function (a) { a.href = store.tiktok; });
   } catch (_) {}
 
   // Categorías visuales — portadas fijas (orden y fotos editables)
-  // 0132 jackets, 0133 corset, 0134 accesorio, 0131 bikinis
+  // «search» agrupa vestidos cortos, largos y maya, que son categorías separadas
   var CATEGORIAS_VISUALES = [
-    { id: 33, label: 'JACKETS',   image: 'assets/cat-jackets.png' },
-    { id: 31, label: 'CORSET',    image: 'assets/cat-corset.png' },
+    { search: 'vestido', label: 'VESTIDOS', image: 'assets/cat-vestidos.webp' },
+    { id: 31, label: 'CORSET',    image: 'assets/cat-corset.webp' },
     { id: 70, label: 'ACCESORIO', image: 'assets/cat-accesorio.png' },
-    { id: 21, label: 'BIKINIS',   image: 'assets/cat-bikinis.png' },
+    { id: 21, label: 'BIKINIS',   image: 'assets/cat-bikinis.webp' },
   ];
   try {
     var cats = await GaiaAPI.getCategories();
@@ -568,9 +606,9 @@ async function initHome() {
     if (catsVisual) {
       catsVisual.innerHTML = CATEGORIAS_VISUALES.map(function (cfg) {
         var c = byId[String(cfg.id)];
-        var hrefId = c ? c.id : cfg.id;
+        var query = cfg.search ? 'search=' + encodeURIComponent(cfg.search) : 'category=' + (c ? c.id : cfg.id);
         var label = cfg.label || (c && c.name) || '';
-        return '<a href="tienda.html?category=' + hrefId + '" class="cat-visual-card">' +
+        return '<a href="tienda.html?' + query + '" class="cat-visual-card">' +
           '<img class="cat-visual-card__img" src="' + cfg.image + '" alt="' + label + '" loading="lazy">' +
           '<div class="cat-visual-card__overlay"></div>' +
           '<span class="cat-visual-card__label">' + label + '</span>' +
@@ -579,19 +617,19 @@ async function initHome() {
     }
   } catch (_) {}
 
-  // Más vendidos (marcados en panel + activos en web)
+  // Nueva colección: primero lo marcado en el panel como «Más vendidos (inicio)»
+  // y se completa con lo más reciente. Solo productos con foto y stock.
   try {
-    var bestsellers = await GaiaAPI.getProducts({ bestseller: true, page: 1, page_size: 8 });
-    var bsResults = bestsellers.results || [];
-    if (bestSellersGrid) {
-      bestSellersGrid.innerHTML = bsResults.length
-        ? bsResults.map(renderProductCard).join('')
+    var collection = await getNewCollection(8);
+    if (collectionGrid) {
+      collectionGrid.innerHTML = collection.length
+        ? collection.map(renderProductCard).join('')
         : '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state__icon">🌿</div>' +
-          '<p>Aún no hay productos en «Más vendidos».<br><small>Márcalos desde el panel de productos.</small></p></div>';
-      if (bsResults.length && window.animateCards) animateCards('#best-sellers');
+          '<p>Muy pronto, nuestra nueva colección.</p></div>';
+      if (collection.length && window.animateCards) animateCards('#new-collection');
     }
   } catch (e) {
-    if (bestSellersGrid) bestSellersGrid.innerHTML =
+    if (collectionGrid) collectionGrid.innerHTML =
       '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state__icon">⚠️</div>' +
       '<p>No se pudieron cargar los productos.<br><small>' + (e.message || '') + '</small></p></div>';
   }
@@ -1909,8 +1947,7 @@ async function _initStoreLinks() {
       var fab = document.querySelector('.whatsapp-fab');
       if (fab) fab.style.display = 'flex';
     }
-    if (store.instagram) document.querySelectorAll('[data-instagram]').forEach(function (a) { a.href = store.instagram; });
-    if (store.facebook)  document.querySelectorAll('[data-facebook]').forEach(function (a) { a.href = store.facebook; });
+    // Instagram y Facebook están fijos en el HTML
     if (store.tiktok)    document.querySelectorAll('[data-tiktok]').forEach(function (a) { a.href = store.tiktok; });
   } catch (_) {}
 }

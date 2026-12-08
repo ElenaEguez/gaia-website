@@ -1,6 +1,5 @@
 /* Encabezado según el diseño de la clienta: una sola fila en todos los anchos.
    Texto blanco sobre beige: contraste 1,36:1, decisión explícita de la clienta. */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap');
 
 .announcement-bar {
   background-color: var(--gaia-accent);

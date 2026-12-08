@@ -44,8 +44,8 @@
 .section-title {
   font-family: var(--font-serif);
   font-weight: 500;
-  letter-spacing: .02em;
-  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  letter-spacing: 0;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
   color: var(--color-text);
 }
 .section-link {
@@ -84,6 +84,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 .cat-visual-card__overlay {
@@ -99,7 +100,8 @@
   z-index: 2;
   color: var(--gaia-white);
   font-family: var(--font-serif);
-  font-size: 1.4rem;
+  font-size: 1.15rem;
+  letter-spacing: .04em;
   font-weight: 500;
 }
 
@@ -121,14 +123,17 @@
 .lifestyle-inner h2 {
   margin-top: .5rem;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 3.4rem);
-  line-height: 1.02;
+  max-width: 15em;
+  font-size: clamp(1.75rem, 4vw, 2.8rem);
+  line-height: 1.18;
+  text-wrap: balance;
 }
 .lifestyle-desc {
   max-width: 550px;
   margin-top: .85rem;
   color: var(--gaia-ink);
 }
+.lifestyle-inner .btn { margin-top: 1.5rem; }
 
 .product-skeleton {
   height: 370px;
@@ -150,7 +155,6 @@
 @media (max-width: 640px) {
   .section-products,
   .section-categories { padding: 2.1rem 1rem; }
-  .categories-grid { grid-template-columns: 1fr; }
   .cat-visual-card { min-height: 230px; background: var(--gaia-surface); }
 }
 

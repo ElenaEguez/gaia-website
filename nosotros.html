@@ -7,12 +7,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
   <meta name="description" content="Conoce a Gaia Bolivia, tu tienda de moda favorita con tendencias semanales y envíos a toda Bolivia.">
-  <link rel="stylesheet" href="css/base.css?v=20261128">
-  <link rel="stylesheet" href="css/components.css?v=20261128">
-  <link rel="stylesheet" href="css/layout.css?v=20261128">
-  <link rel="stylesheet" href="css/variables.css?v=20261128">
-  <link rel="stylesheet" href="css/header.css?v=20261128">
-  <link rel="stylesheet" href="css/products.css?v=20261128">
+  <link rel="stylesheet" href="css/base.css?v=20261208">
+  <link rel="stylesheet" href="css/components.css?v=20261208">
+  <link rel="stylesheet" href="css/layout.css?v=20261208">
+  <link rel="stylesheet" href="css/variables.css?v=20261208">
+  <link rel="stylesheet" href="css/header.css?v=20261208">
+  <link rel="stylesheet" href="css/products.css?v=20261208">
   <style>
     .whatsapp-fab { display: flex !important; }
 
@@ -33,7 +33,7 @@
       .hero__content { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
     }
     .hero__text h1 {
-      font-size: clamp(3rem, 8vw, 5rem);
+      font-size: clamp(2.3rem, 6vw, 4.2rem);
       color: var(--color-text);
       margin-bottom: 1rem;
     }
@@ -42,9 +42,17 @@
       color: var(--color-text-muted);
       line-height: 1.6;
     }
-    .hero__image img {
-      width: 100%; height: auto; border-radius: 20px;
+    /* Logo GAIA sobre un recuadro liso */
+    .logo-tile {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; aspect-ratio: 1; border-radius: 20px;
+      background: var(--gaia-white);
       box-shadow: 0 8px 30px var(--gaia-shadow-md);
+    }
+    .logo-tile--dark { aspect-ratio: 4 / 3; background: var(--gaia-primary); }
+    .logo-tile img { width: 68%; height: auto; }
+    @media (max-width: 768px) {
+      .hero__image { max-width: 260px; margin: 0 auto; }
     }
 
     /* ── Quiénes Somos ───────────────────────────────────────────────────────── */
@@ -58,12 +66,8 @@
     @media (max-width: 768px) {
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
     }
-    .about-image img {
-      width: 100%; height: auto; border-radius: 20px;
-      box-shadow: 0 8px 30px var(--gaia-shadow-md);
-    }
     .about-text h2 {
-      font-size: 2.5rem; color: var(--color-text);
+      font-size: 2.1rem; color: var(--color-text);
       margin-bottom: 1.5rem;
     }
     .about-text p {
@@ -95,7 +99,12 @@
       box-shadow: 0 8px 30px var(--gaia-shadow-md);
     }
     .value-card__icon {
-      font-size: 3rem; margin-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+    /* multiply funde el fondo blanco del icono con la tarjeta */
+    .value-card__icon img {
+      width: 120px; height: 90px; margin: 0 auto;
+      mix-blend-mode: multiply;
     }
     .value-card h3 {
       font-size: 1.3rem; color: var(--color-text);
@@ -113,7 +122,8 @@
       text-align: center;
     }
     .cta-banner h2 {
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      text-wrap: balance;
       color: var(--color-text);
       margin-bottom: 2rem;
     }
@@ -192,8 +202,8 @@
             <h1>Somos Gaia Bolivia</h1>
             <p>Tu tienda de moda favorita</p>
           </div>
-          <div class="hero__image">
-            <img src="https://python.innovatecsystelen.com/media/profile_image/PerfilGaia.webp" alt="Gaia Bolivia">
+          <div class="hero__image logo-tile">
+            <img src="assets/brand/gaia-logo-original.png" alt="GAIA" width="533" height="208">
           </div>
         </div>
       </div>
@@ -203,8 +213,8 @@
     <section class="about-section">
       <div class="container">
         <div class="about-grid">
-          <div class="about-image">
-            <img src="https://python.innovatecsystelen.com/media/profile_image/PerfilGaia.webp" alt="Gaia Bolivia">
+          <div class="about-image logo-tile logo-tile--dark">
+            <img src="assets/brand/gaia-logo-blanco.png" alt="" width="533" height="208" loading="lazy">
           </div>
           <div class="about-text">
             <h2>Gaia Bolivia</h2>
@@ -220,22 +230,22 @@
       <div class="container">
         <div class="values-grid">
           <div class="value-card">
-            <div class="value-card__icon">🛍️</div>
+            <div class="value-card__icon"><img src="assets/brand/icono-tendencia.webp" alt="" width="320" height="240" loading="lazy"></div>
             <h3>Tendencia</h3>
             <p>Colecciones nuevas cada semana</p>
           </div>
           <div class="value-card">
-            <div class="value-card__icon">✨</div>
+            <div class="value-card__icon"><img src="assets/brand/icono-calidad.webp" alt="" width="320" height="240" loading="lazy"></div>
             <h3>Calidad</h3>
             <p>Piezas seleccionadas con cuidado</p>
           </div>
           <div class="value-card">
-            <div class="value-card__icon">🚚</div>
+            <div class="value-card__icon"><img src="assets/brand/icono-envios.webp" alt="" width="320" height="240" loading="lazy"></div>
             <h3>Envíos</h3>
             <p>A domicilio y a toda Bolivia</p>
           </div>
           <div class="value-card">
-            <div class="value-card__icon">💬</div>
+            <div class="value-card__icon"><img src="assets/brand/icono-atencion.webp" alt="" width="320" height="240" loading="lazy"></div>
             <h3>Atención</h3>
             <p>Siempre disponibles para ayudarte</p>
           </div>
@@ -246,7 +256,7 @@
     <!-- ══ CTA BANNER ═══════════════════════════════════════════════════════════ -->
     <section class="cta-banner">
       <div class="container">
-        <h2>¿Lista para brillar?</h2>
+        <h2>Listas para vivir la nueva experiencia</h2>
         <div class="cta-buttons">
           <a href="tienda.html" class="btn btn-primary btn-lg">Ver Tienda</a>
           <a href="contacto.html" class="btn btn-outline btn-lg">Contáctanos</a>
@@ -263,10 +273,10 @@
         <img src="assets/brand/gaia-logo-oscuro.png" alt="GAIA" width="533" height="208">
         <p class="footer-tagline">Moda femenina con estilo y elegancia, diseñada para la mujer boliviana moderna.</p>
         <div class="footer-social">
-          <a href="https://www.instagram.com/gaia.bolivia/" aria-label="Instagram">
+          <a href="https://www.instagram.com/gaiaboliviabeauty/" target="_blank" rel="noopener" aria-label="Instagram">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
-          <a href="#" data-facebook aria-label="Facebook">
+          <a href="https://www.facebook.com/p/GAIA-beauty-100068549104250/" target="_blank" rel="noopener" aria-label="Facebook">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
           </a>
         </div>
@@ -285,7 +295,7 @@
         <h5>Contacto</h5>
         <ul>
           <li><a href="https://wa.me/59162066644" target="_blank" rel="noopener">WhatsApp +591 62066644</a></li>
-          <li><a href="https://www.instagram.com/gaia.bolivia/" target="_blank" rel="noopener">Instagram @gaia.bolivia</a></li>
+          <li><a href="https://www.instagram.com/gaiaboliviabeauty/" target="_blank" rel="noopener">Instagram @gaiaboliviabeauty</a></li>
         </ul>
       </div>
     </div>
@@ -300,9 +310,9 @@
     <svg style="width:28px;height:28px;fill:var(--gaia-white)" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.554 4.122 1.523 5.854L.057 23.142a.5.5 0 00.611.612l5.288-1.467A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.677-.523-5.193-1.43l-.371-.22-3.838 1.065 1.064-3.837-.241-.385A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
   </a>
 
-  <script src="js/api.js?v=20261128"></script>
-  <script src="js/cart.js?v=20261128"></script>
-  <script src="js/animations.js?v=20261128"></script>
-  <script src="js/app.js?v=20261128"></script>
+  <script src="js/api.js?v=20261208"></script>
+  <script src="js/cart.js?v=20261208"></script>
+  <script src="js/animations.js?v=20261208"></script>
+  <script src="js/app.js?v=20261208"></script>
 </body>
 </html>

@@ -3,9 +3,10 @@
    Excepción documentada: el mapa de colores de producto en js/app.js
    (muestras de "rojo", "negro", etc.), que son datos y no tema. */
 :root {
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-header: 'Montserrat', 'Inter', system-ui, sans-serif; /* solo encabezado */
+  /* Tipografías de la clienta: Playfair Display (títulos) + Montserrat (todo lo demás) */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-header: var(--font-sans);
 
   /* Paleta */
   --gaia-header: #E7DBCB;        /* encabezado */
